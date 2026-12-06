@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1d">
+<title>MarketMind AI — AI Marketing Workspace</title>
+<style>
+:root{--bg:#090d1d;--panel:#121a30;--panel2:#18233d;--text:#f4f6ff;--muted:#aab4cf;--purple:#8b5cf6;--cyan:#38d6d0;--line:#ffffff19;--green:#5ee2bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#4c2b8333,transparent 30%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,93%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090d1deF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;font-size:19px;display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;font-weight:900}.brand b{color:#b8a0ff}.navlinks{display:flex;gap:18px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(110deg,var(--purple),#6358db);color:white;font-weight:750;cursor:pointer;display:inline-block}.btn.alt{background:#202b47;border:1px solid var(--line)}.menu{display:none;background:#18223b;color:white;border:1px solid var(--line);border-radius:9px;padding:8px}
+.hero{padding:70px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.eyebrow{color:#8ce7e2;text-transform:uppercase;font-size:12px;letter-spacing:1.6px;font-weight:800}.hero h1{font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-2px;margin:12px 0}.grad{background:linear-gradient(100deg,#c2aaff,#5ce1db);color:transparent;background-clip:text}.hero p,.muted{color:var(--muted)}.hero p{font-size:17px;max-width:600px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.heroBox{padding:22px;border-radius:22px;background:linear-gradient(145deg,#1a2542,#10172c);border:1px solid var(--line);box-shadow:0 24px 65px #0006}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.stat{background:#0c1428;border:1px solid var(--line);padding:15px;border-radius:13px}.stat strong{display:block;font-size:25px}.stat small{color:var(--muted)}.status{color:var(--green);font-size:12px}
+section{padding:42px 0}.sectionTitle{text-align:center;margin:0 auto 28px;max-width:700px}.sectionTitle h2{font-size:clamp(27px,4vw,38px);line-height:1.2;margin:7px 0}.sectionTitle p{color:var(--muted);margin:0}
+.featureGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.feature{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.feature .ico{font-size:23px}.feature h3{font-size:14px;margin:8px 0 4px}.feature p{font-size:12px;color:var(--muted);margin:0}
+.workspace{display:grid;grid-template-columns:255px 1fr;gap:17px;align-items:start}.side{display:grid;gap:9px}.side button{padding:14px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer}.side button.active{background:#28204d;border-color:#9576ff}.side small{display:block;color:var(--muted);font-size:11px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0}.panel h3{margin:0 0 5px;font-size:21px}.panelDesc{color:var(--muted);font-size:13px;margin:0 0 18px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#cbd4e9;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;padding:11px 12px;border-radius:10px;background:#0b1327;color:white;border:1px solid var(--line);outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.output{white-space:pre-wrap;background:#0b1327;border:1px dashed #64708f;border-radius:12px;padding:15px;min-height:90px;margin-top:13px;color:#e2e9fa;font-size:13px}.hint{font-size:11px;color:#9ca9c5;margin-top:9px}.divider{height:1px;background:var(--line);margin:18px 0}.hidden{display:none!important}
+.posterWrap{display:grid;grid-template-columns:1fr 240px;gap:15px;align-items:start}.poster{min-height:260px;border-radius:15px;padding:24px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(140deg,#37256b,#11616b);border:1px solid #ffffff30}.poster .posterBrand{font-size:11px;letter-spacing:2px}.poster h2{font-size:32px;line-height:1.12;margin:18px 0}.poster p{margin:0}.poster .offer{margin-top:20px;font-weight:800;background:#fff;color:#1b2140;border-radius:9px;padding:8px}
+.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:#aebbd7}td{color:#e1e7f5}.empty{color:var(--muted);font-size:13px;padding:13px 0}.badge{font-size:10px;border-radius:20px;padding:4px 8px;background:#263654;color:#b8e9e5}
+.noteBox{padding:13px;border:1px solid #8870db66;background:#211c3b;border-radius:12px;color:#d9d2f6;font-size:12px;margin-top:15px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#8f9bb7;font-size:12px}.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.featureGrid{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding-top:48px}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:#0d1429;padding:18px 5%;flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.navCta{display:none}.featureGrid{grid-template-columns:1fr 1fr}.row,.posterWrap{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+@media(max-width:390px){.featureGrid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-1px}}
+</style></head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#home"><span class="logo">M</span><span>MarketMind <b>AI</b></span></a>
+<div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#features">Features</a><a href="#workspace">Workspace</a><a href="#contact">Contact</a></div>
+<a class="btn navCta" href="#workspace">Open Workspace</a><button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">Menu</button>
+</nav></div></header>
+<main>
+<div class="wrap hero" id="home"><div><div class="eyebrow">Your AI marketing workspace</div><h1>Make marketing <span class="grad">simpler and smarter.</span></h1><p>Plan content, create ad concepts, organise customers and track potential business leads — all in one place.</p><div class="actions"><a class="btn" href="#workspace">Explore the tools →</a><a class="btn alt" href="#features">See all features</a></div><p class="hint">A starter platform for small businesses, creators and growing teams.</p></div>
+<div class="heroBox"><div class="eyebrow">Workspace overview</div><h3 style="margin:7px 0 15px">Your marketing hub</h3><div class="stats"><div class="stat"><small>Marketing tools</small><strong>05</strong><span class="status">Ready to try</span></div><div class="stat"><small>Workspace</small><strong>01</strong><span class="status">Local demo</span></div><div class="stat"><small>Customer records</small><strong id="heroCustomers">0</strong><small>Saved in this browser</small></div><div class="stat"><small>Lead records</small><strong id="heroLeads">0</strong><small>Saved in this browser</small></div></div></div></div>
+<section id="features"><div class="wrap"><div class="sectionTitle"><div class="eyebrow">Five core features</div><h2>Everything to organise your marketing</h2><p>Explore the five modules planned for MarketMind AI.</p></div>
+<div class="featureGrid">
+<div class="feature"><div class="ico">✍️</div><h3>AI Content Writer</h3><p>Create first drafts for posts, promotions and marketing copy.</p></div>
+<div class="feature"><div class="ico">🎨</div><h3>AI Ad Designer</h3><p>Build a simple poster concept and download it as an SVG image.</p></div>
+<div class="feature"><div class="ico">📅</div><h3>Social Media Manager</h3><p>Prepare posts and keep a local publishing schedule.</p></div>
+<div class="feature"><div class="ico">👥</div><h3>Customer Management</h3><p>Save customer details and organise your contact list.</p></div>
+<div class="feature"><div class="ico">🎯</div><h3>Lead Generation</h3><p>Record and track potential business customers you find.</p></div>
+</div></div></section>
+
+<style>
+/* Dashboard additions */
+.dashHead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.dashGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dashCard{width:100%;text-align:left;cursor:pointer;padding:17px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,#17213a,#10172b);color:var(--text);transition:transform .18s,border-color .18s}
+.dashCard:hover{transform:translateY(-3px);border-color:#987bff}
+.dashCard .dashIcon{width:42px;height:42px;border-radius:12px;background:#392b68;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.dashCard strong{display:block;font-size:14px;margin-bottom:5px}.dashCard small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.dashStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
+.dashStat{background:#0c1428;border:1px solid var(--line);border-radius:13px;padding:14px}.dashStat span{display:block;color:var(--muted);font-size:11px}.dashStat strong{font-size:23px}
+@media(max-width:900px){.dashGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.dashGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashStats{grid-template-columns:1fr 1fr}.dashCard{padding:14px}}
+@media(max-width:360px){.dashGrid{grid-template-columns:1fr}}
+</style>
+<section id="dashboard"><div class="wrap">
+ <div class="dashHead"><div><div class="eyebrow">Your workspace</div><h2 style="margin:5px 0 0;font-size:clamp(25px,4vw,34px)">MarketMind AI Dashboard</h2><p class="muted" style="margin:4px 0 0">Choose a tool to start your marketing work.</p></div><span class="badge">Starter Demo</span></div>
+ <div class="dashGrid">
+  <button class="dashCard" onclick="openTool('writer')"><span class="dashIcon">✍️</span><strong>AI Content Writer</strong><small>Create captions, product descriptions and promotional drafts.</small></button>
+  <button class="dashCard" onclick="openTool('designer')"><span class="dashIcon">🎨</span><strong>AI Ad Designer</strong><small>Build and download a simple advertisement poster.</small></button>
+  <button class="dashCard" onclick="openTool('social')"><span class="dashIcon">📅</span><strong>Social Media Manager</strong><small>Prepare posts and save a content schedule.</small></button>
+  <button class="dashCard" onclick="openTool('customers')"><span class="dashIcon">👥</span><strong>Customer Management</strong><small>Keep a local list of customer records.</small></button>
+  <button class="dashCard" onclick="openTool('leads')"><span class="dashIcon">🎯</span><strong>Lead Generation</strong><small>Record and track potential business customers.</small></button>
+ </div>
+ <div class="dashStats">
+  <div class="dashStat"><span>Available tools</span><strong>5</strong></div>
+  <div class="dashStat"><span>Saved customers</span><strong id="dashCustomers">0</strong></div>
+  <div class="dashStat"><span>Saved leads</span><strong id="dashLeads">0</strong></div>
+ </div>
+ <p class="hint">Demo notice: these tools currently use templates and browser storage. Live AI, cloud sync and automatic social publishing are not connected yet.</p>
+</div></section>
+
+<section id="workspace"><div class="wrap"><div class="sectionTitle"><div class="eyebrow">Try the workspace</div><h2>MarketMind AI tools</h2><p>Select a tool from the left and enter your business details.</p></div>
+<div class="workspace"><div class="side">
+<button class="active" onclick="showTool('writer',this)">✍️ AI Content Writer<small>Generate marketing copy drafts</small></button>
+<button onclick="showTool('designer',this)">🎨 AI Ad Designer<small>Create a poster concept</small></button>
+<button onclick="showTool('social',this)">📅 Social Media Manager<small>Prepare and schedule drafts</small></button>
+<button onclick="showTool('customers',this)">👥 Customer Management<small>Save customer records</small></button>
+<button onclick="showTool('leads',this)">🎯 Lead Generation<small>Track business prospects</small></button>
+</div>
+<div class="panel">
+<div id="writer" class="tool">
+<h3>AI Content Writer</h3><p class="panelDesc">Create a starting draft for your marketing message.</p>
+<div class="row"><div class="field"><label>Business / product name</label><input id="wBusiness" placeholder="e.g. MarketMind AI"></div><div class="field"><label>Content type</label><select id="wType"><option>Social media caption</option><option>Product description</option><option>Promotional message</option><option>Short blog introduction</option></select></div></div>
+<div class="field"><label>Target audience</label><input id="wAudience" placeholder="e.g. local shop owners"></div><div class="field"><label>Product, service or offer details</label><textarea id="wDetails" placeholder="What are you promoting? Mention real benefits and offer details."></textarea></div>
+<button class="btn" onclick="writeContent()">Generate content draft</button><div id="writerOutput" class="output">Your content draft will appear here.</div>
+</div>
+<div id="designer" class="tool hidden">
+<h3>AI Ad Designer</h3><p class="panelDesc">Create a simple editable poster layout and download it.</p>
+<div class="row"><div class="field"><label>Brand / shop name</label><input id="pBrand" placeholder="Your business name" oninput="updatePoster()"></div><div class="field"><label>Poster headline</label><input id="pHeadline" placeholder="Big Sale Today!" oninput="updatePoster()"></div></div>
+<div class="field"><label>Offer / supporting text</label><textarea id="pText" placeholder="Describe the offer or product..." oninput="updatePoster()"></textarea></div>
+<div class="field"><label>Call to action</label><input id="pCta" placeholder="Visit us today" oninput="updatePoster()"></div>
+<div class="posterWrap"><div class="poster" id="posterPreview"><span class="posterBrand" id="pvBrand">YOUR BRAND</span><h2 id="pvHeadline">Your headline here</h2><p id="pvText">Your offer details appear here.</p><span class="offer" id="pvCta">YOUR CALL TO ACTION</span></div><div><button class="btn" onclick="downloadPoster()">Download poster SVG</button><p class="hint">This is a template-based poster design. It does not yet use a connected image-generation AI.</p></div></div>
+</div>
+<div id="social" class="tool hidden">
+<h3>Social Media Manager</h3><p class="panelDesc">Prepare a post and save it to your local content calendar.</p>
+<div class="field"><label>Post text</label><textarea id="sText" placeholder="Write or paste your approved post..."></textarea></div>
+<div class="row"><div class="field"><label>Platform</label><select id="sPlatform"><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>X</option></select></div><div class="field"><label>Planned date and time</label><input id="sDate" type="datetime-local"></div></div>
+<button class="btn" onclick="saveSchedule()">Save to schedule</button><div class="divider"></div><h3 style="font-size:16px">Scheduled drafts</h3><div id="scheduleList" class="empty">No scheduled drafts yet.</div>
+<div class="noteBox">Important: saving a schedule here does not publish a post. Automatic publishing needs official social-platform permissions, API connections and a secure backend.</div>
+</div>
+<div id="customers" class="tool hidden">
+<h3>Customer Management</h3><p class="panelDesc">Save customer records you have permission to keep.</p>
+<div class="row"><div class="field"><label>Customer name</label><input id="cName" placeholder="Customer name"></div><div class="field"><label>Business name</label><input id="cBusiness" placeholder="Business / shop"></div></div>
+<div class="row"><div class="field"><label>Email or phone</label><input id="cContact" placeholder="Contact detail"></div><div class="field"><label>Notes</label><input id="cNotes" placeholder="Interest or follow-up note"></div></div>
+<button class="btn" onclick="addCustomer()">Add customer</button><div class="divider"></div><h3 style="font-size:16px">Customer records</h3><div id="customerList" class="empty">No customer records yet.</div>
+<p class="hint">Records are saved only in this browser on this device. This demo is not a cloud CRM or a secure database.</p>
+</div>
+<div id="leads" class="tool hidden">
+<h3>Lead Generation</h3><p class="panelDesc">Track potential business customers you discover through public business pages, referrals or people who contact you.</p>
+<div class="row"><div class="field"><label>Business / prospect name</label><input id="lName" placeholder="Business name"></div><div class="field"><label>Industry</label><input id="lIndustry" placeholder="e.g. retail, restaurant"></div></div>
+<div class="row"><div class="field"><label>Public business contact / website</label><input id="lContact" placeholder="Business email, phone or website"></div><div class="field"><label>Lead status</label><select id="lStatus"><option>New</option><option>Contacted</option><option>Interested</option><option>Not interested</option></select></div></div>
+<div class="field"><label>Where did you find this business?</label><input id="lSource" placeholder="e.g. business website, referral, public directory"></div>
+<button class="btn" onclick="addLead()">Save lead</button><div class="divider"></div><h3 style="font-size:16px">Lead list</h3><div id="leadList" class="empty">No leads saved yet.</div>
+<div class="noteBox">This starter tool does not automatically search the internet or harvest personal contact details. Use relevant public business contact channels and respect opt-outs and privacy.</div>
+</div>
+</div></div></div></section>
+<section id="contact"><div class="wrap"><div class="panel" style="text-align:center;padding:30px"><div class="eyebrow">MarketMind AI</div><h2>Smarter ideas. Better marketing.</h2><p class="muted">Have a question or want to discuss a marketing project?</p><span class="badge">Contact details coming soon</span></div></div></section>
+</main><footer><div class="wrap foot"><span>© 2026 MarketMind AI</span><span>Starter version — AI and platform integrations are not connected yet.</span></div></footer>
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem('mm_'+k)||'[]');const put=(k,v)=>localStorage.setItem('mm_'+k,JSON.stringify(v));
+function showTool(id,btn){document.querySelectorAll('.tool').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');}
+function openTool(id){const buttons=[...document.querySelectorAll('.side button')];const index=['writer','designer','social','customers','leads'].indexOf(id);showTool(id,buttons[index]);document.getElementById('workspace').scrollIntoView({behavior:'smooth'});}
+function writeContent(){let b=document.getElementById('wBusiness').value.trim()||'Your Business',a=document.getElementById('wAudience').value.trim()||'our customers',d=document.getElementById('wDetails').value.trim()||'our products and services',t=document.getElementById('wType').value;let out='';
+if(t==='Social media caption')out=`✨ Discover ${b}!\n\n${d}\n\nMade with ${a} in mind. Learn more and get in touch today!\n\n#${b.replace(/[^a-z0-9]/gi,'')} #SmallBusiness`;
+else if(t==='Product description')out=`${b} — made for ${a}.\n\n${d}\n\nWhy consider it? Clearly explain the product's real features, benefits, price and how customers can order.`;
+else if(t==='Promotional message')out=`A message from ${b}\n\nHello ${a}!\n\n${d}\n\nContact us today to know more. Terms and availability should be confirmed before publishing.`;
+else out=`# ${b}: A helpful choice for ${a}\n\n${d}\n\nIn this article, explain the customer need, describe your service accurately and share useful tips. Finish with a clear next step.`;
+document.getElementById('writerOutput').textContent=out;}
+function updatePoster(){document.getElementById('pvBrand').textContent=(document.getElementById('pBrand').value||'YOUR BRAND').toUpperCase();document.getElementById('pvHeadline').textContent=document.getElementById('pHeadline').value||'Your headline here';document.getElementById('pvText').textContent=document.getElementById('pText').value||'Your offer details appear here.';document.getElementById('pvCta').textContent=(document.getElementById('pCta').value||'YOUR CALL TO ACTION').toUpperCase();}
+function downloadPoster(){updatePoster();let brand=esc(document.getElementById('pvBrand').textContent),head=esc(document.getElementById('pvHeadline').textContent),body=esc(document.getElementById('pvText').textContent),cta=esc(document.getElementById('pvCta').textContent);let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#37256b"/><stop offset="1" stop-color="#11616b"/></linearGradient></defs><rect width="100%" height="100%" rx="50" fill="url(#g)"/><text x="540" y="230" text-anchor="middle" font-family="Arial" font-size="36" letter-spacing="6" fill="white">${brand}</text><text x="540" y="470" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="82" fill="white">${head}</text><foreignObject x="110" y="540" width="860" height="180"><div xmlns="http://www.w3.org/1999/xhtml" style="font:34px Arial;color:white;text-align:center">${body}</div></foreignObject><rect x="180" y="790" width="720" height="115" rx="25" fill="white"/><text x="540" y="865" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="38" fill="#211b45">${cta}</text></svg>`;let blob=new Blob([svg],{type:'image/svg+xml'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='marketmind-poster.svg';a.click();URL.revokeObjectURL(a.href);}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));}
+function saveSchedule(){let text=document.getElementById('sText').value.trim(),date=document.getElementById('sDate').value;if(!text||!date){alert('Please add post text and date/time.');return;}let arr=get('schedule');arr.push({text,date,platform:document.getElementById('sPlatform').value});put('schedule',arr);document.getElementById('sText').value='';render();}
+function addCustomer(){let name=document.getElementById('cName').value.trim();if(!name){alert('Please enter customer name.');return;}let arr=get('customers');arr.push({name,business:document.getElementById('cBusiness').value,contact:document.getElementById('cContact').value,notes:document.getElementById('cNotes').value});put('customers',arr);['cName','cBusiness','cContact','cNotes'].forEach(id=>document.getElementById(id).value='');render();}
+function addLead(){let name=document.getElementById('lName').value.trim();if(!name){alert('Please enter a business or prospect name.');return;}let arr=get('leads');arr.push({name,industry:document.getElementById('lIndustry').value,contact:document.getElementById('lContact').value,status:document.getElementById('lStatus').value,source:document.getElementById('lSource').value});put('leads',arr);['lName','lIndustry','lContact','lSource'].forEach(id=>document.getElementById(id).value='');render();}
+function render(){let s=get('schedule'),c=get('customers'),l=get('leads');document.getElementById('heroCustomers').textContent=c.length;document.getElementById('heroLeads').textContent=l.length;document.getElementById('dashCustomers').textContent=c.length;document.getElementById('dashLeads').textContent=l.length;
+document.getElementById('scheduleList').innerHTML=s.length?'<div class="tableWrap"><table><tr><th>Platform</th><th>Date</th><th>Post</th></tr>'+s.map(x=>`<tr><td>${esc(x.platform)}</td><td>${esc(x.date.replace('T',' '))}</td><td>${esc(x.text.slice(0,65))}</td></tr>`).join('')+'</table></div>':'<div class="empty">No scheduled drafts yet.</div>';
+document.getElementById('customerList').innerHTML=c.length?'<div class="tableWrap"><table><tr><th>Name</th><th>Business</th><th>Contact</th><th>Notes</th></tr>'+c.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.business||'-')}</td><td>${esc(x.contact||'-')}</td><td>${esc(x.notes||'-')}</td></tr>`).join('')+'</table></div>':'<div class="empty">No customer records yet.</div>';
+document.getElementById('leadList').innerHTML=l.length?'<div class="tableWrap"><table><tr><th>Business</th><th>Industry</th><th>Contact</th><th>Status</th><th>Source</th></tr>'+l.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.industry||'-')}</td><td>${esc(x.contact||'-')}</td><td><span class="badge">${esc(x.status)}</span></td><td>${esc(x.source||'-')}</td></tr>`).join('')+'</table></div>':'<div class="empty">No leads saved yet.</div>';}
+render();
+</script></body></html>
